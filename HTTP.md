@@ -156,6 +156,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ CLon: _(boolean)_ Cloud enable/disable
 >+ CLtoken: _(String)_ Cloud token
 >+ CLint: _(int)_ Cloud send interval
+>+ CLurl: _(String)_ Cloud url
 >
 >**notification**: _(JSON object)_ possible notification services <a name="notification"></a>
 >+ ext: _(JSON object)_ external notification service
@@ -297,6 +298,22 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >
 >Arguments (in the POST request body): JSON pid array with nested objects (see **/settings**)
 >
+>**Used keys in JSON pid object:**
+>+ name: _(String: max. 10 character, UTF8)_ name of pid profil
+>+ id: _(int: [0, length of [[JSON pid array](#pid)])_ profil id
+>+ aktor: _(int: [JSON aktor array](#aktor))_ actuator
+>+ Kp: _(float)_ proportional factor
+>+ Ki: _(float)_ integral factor
+>+ Kd: _(float)_ differential factor
+>+ DCmmin: _(int: [0, 100])_ duty cycle min total value (only available for aktor = "SSR"/"FAN"/"DAMPER")
+>+ DCmmax: _(int: [0, 100])_ duty cycle max total value (only available for aktor = "SSR"/"FAN"/"DAMPER")
+>+ opl: _(boolean)_ open lid detection enable/disable
+>+ SPmin: _(int: [0, 100])_ servo pulse min total value (only available for aktor = "SERVO"/"DAMPER")
+>+ SPmax: _(int: [0: 100])_ servo pulse max total value (only available for aktor = "SERVO"/"DAMPER")
+>+ link: _(int: [0, 1])_ link process between actuators (only available for aktor = "DAMPER")
+>+ tune: _(boolean)_ autotune process enable/disable **(currently not in use)**
+>+ jp: _(int: [0, 100])_ jump power value
+>
 >Return value: _(text/plain)_ true/false
 >
 >Remarks: Send one or more nested [[JSON pid objects](#pid)] **in the JSON pid array**, with whole nested JSON object with all keys (PUT) or selected keys (PATCH). But, "id" must always be sent with valide value to identify the data source.
@@ -308,21 +325,21 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### POST  /setIoT  <a name="setIoT"></a>
+### POST|PUT|PATCH  /setIoT  <a name="setIoT"></a>
 
 >Description: Sets IoT parameters.
 >
 >Request Authentication: yes 
 >
->Arguments (in the POST request body): JSON IoT object (see **/settings**)
+>Arguments (in the POST|PUT|PATCH request body): JSON IoT object (see **/settings**)
 >
 >Return value: _(text/plain)_ true/false
 >
->Remarks: Send the complete IoT object with all keys or selected keys.
+>Remarks: Send the complete IoT object with all keys (PUT) or selected keys (PATCH).
 >
 >Example: 
 
-`{"TSwrite":"","TShttp":"","TSuser":"","TSchID":"","TSshow8":false,"TSint":30,"TSon":false,"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"TGon":1,"TGtoken":"","TGid":"","CLon":false,"CLtoken":"84ce370d7a2118d8","CLint":30}`
+`{"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"CLon":true,"CLtoken":"fcf5c46d64b05f3ede4810","CLint":15,"CLurl":"dev-cloud.wlanthermo.de/index.html"}`
 
 [up](#HTTP)
 ***
@@ -346,22 +363,21 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### GET /setDC  <a name="setDC"></a>
+### POST  /setapi  <a name="setapi"></a>
 
->Description: Starts DC limits test with sent min or max value.
+>Description: Change API settings (Server-URLs, Update informations, Connection states).
 >
 >Request Authentication: yes 
 >
->Arguments (added to url): 
->* _(int)_ aktor, describes the used aktor as id from the JSON aktor object (see **/settings**)
->* _(boolean)_ dc, describes whether min (false) or max (true) limit is to be tested
->* _(int)_ val, describes the value to be tested from 0 to 100
+>Arguments (in the POST request body): JSON API object
 >
->Return value: _(text/plain)_ true/false
+>Return value: _(text/plain)_ true/false 
+>
+>Remarks:
 >
 >Example: 
 
-`/setDC?aktor=1&dc=0&val=100`
+`coming soon`
 
 [up](#HTTP)
 ***
@@ -383,25 +399,6 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### POST  /setapi  <a name="setapi"></a>
-
->Description: Change API settings (Server-URLs, Update informations, Connection states).
->
->Request Authentication: yes 
->
->Arguments (in the POST request body): JSON API object
->
->Return value: _(text/plain)_ true/false 
->
->Remarks:
->
->Example: 
-
-`{"url":{{"api":{"host":"xxx","page":"/"},{"cloud":{"host":"xxx","page":"/"},...},"update":{"available":true,...},... }`
-
-[up](#HTTP)
-***
-
 ### POST  /configreset  <a name="configreset"></a>
 
 >Description: Resets configuration to default.
@@ -414,15 +411,3 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 
 [up](#HTTP)
 ***
-
-### POST  /url.json <a name="urljson"></a>
-
->Description: Shows API Server URLs.
->
->Request Authentication: no 
->
->Arguments: no
->
->Return value: API Server URLs JSON Object. 
-
-[up](#HTTP)
