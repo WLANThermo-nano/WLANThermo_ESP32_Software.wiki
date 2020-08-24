@@ -72,6 +72,8 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >>+ value: _(int)_ pitmaster value in % (only writeable in pitmaster state "manual")
 >>+ set: _(float)_ set temperature (only writeable in pitmaster state = "auto")
 >>+ typ: _(String)_ pitmaster state, matching possible [states](#pitmastertyp)
+>>+ set_color: _(String)_ set value color in hexadecimal
+>>+ value_color: _(String)_ pitmaster value color in hexadecimal
 >
 >Remarks: only wired probes are allowed for pitmaster channels.
 >
@@ -88,7 +90,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >
 >Return value: JSON object with nested objects/arrays **device**, **system**, **sensors**, **pid**, **aktor**, **display**, **features**, **iot**, **hardware** and **notes**.
 >
->**device**:
+>**device**: _(JSON object)_
 >+ device: _(String)_ device description ("nano", "mini", "link")
 >+ serial: _(String)_ serial number (unique for a one device)
 >+ cpu: _(String)_ cpu description
@@ -98,7 +100,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ api_version: _(String)_ api version
 >+ language: _(String)_ system language
 >
->**system**:
+>**system**: _(JSON object)_
 >+ time: _(long)_ current unix timestamp
 >+ unit: _(char)_ temperature unit "C" = Celsius or "F" = Fahrenheit
 >+ ap: _(String)_ AP name
@@ -112,10 +114,14 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >
 >**hardware**: _(JSON array with Strings)_ possible hardware versions <a name="hardware"></a>
 >
->**sensors**: _(JSON array with nested JSON sensor objects)_ possible temperature probes <a name="sensor"></a>
+>**sensors**: _(JSON array with nested JSON sensor object for each sensor)_ possible temperature probes <a name="sensor"></a>
 >+ type: _(int)_ sensor id
 >+ name: _(String)_ sensor name
 >+ fixed: _(boolean)_ fixed sensor type (if true, this sensor type cannot be selected, is assigned by the system)
+>
+>**features**: _(JSON object with nested JSON objects for each feature)_ possible hardware features
+>+ bluetooth: _(boolean)_ bluetooth availability
+>+ pitmaster: _(boolean)_ pitmaster availability
 >
 >**pid**: _(JSON array with nested JSON pid objects for each profil)_ <a name="pid"></a>
 >+ name: _(String)_ profil name
@@ -124,35 +130,32 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ Kp: _(float)_ proportional factor
 >+ Ki: _(float)_ integral factor
 >+ Kd: _(float)_ differential factor
->+ Kp_a: _(float)_
->+ Ki_a: _(float)_
->+ Kd_a: _(float)_
->+ DCmmin: _(int)_
->+ DCmmax: _(int)_
+>+ DCmmin: _(int)_ duty cycle min total value [0-100] (only available for aktor = "SSR"/"FAN"/"DAMPER")
+>+ DCmmax: _(int)_ duty cycle max total value [0-100] (only available for aktor = "SSR"/"FAN"/"DAMPER")
+>+ opl: _(boolean)_ open lid detection enable/disable
+>+ SPmin: _(int)_ servo pulse min total value (only available for aktor = "SERVO"/"DAMPER")
+>+ SPmax: _(int)_ servo pulse max total value (only available for aktor = "SERVO"/"DAMPER")
+>+ link: _(int)_ link process between actuators (only available for aktor = "DAMPER")
+>+ tune: _(boolean)_ autotune process enable/disable **(currently not in use)**
+>+ jp: _(int)_ jump power value [10-100]
 >
->**aktor**: _(JSON array with Strings)_ <a name="aktor"></a>
+>**aktor**: _(JSON array with Strings)_ possible pitmaster actuators <a name="aktor"></a>
+>
+>**display**: _(JSON object)_ 
+>+ updname: _(String)_ display description
+>+ orientation: _(int)_ display orientation
 >
 >**iot**: _(JSON object)_
->+ TSwrite: _(String)_
->+ TShttp: _(String)_
->+ TSuser: _(String)_
->+ TSchID: _(String)_
->+ TSshow8:  _(boolean)_
->+ TSint: _(int)_
->+ TSon: _(boolean):
->+ PMQhost: _(String)_
->+ PMQport: 
->+ PMQuser: _(String)_
->+ PMQpass: _(String)_
->+ PMQqos: _(int)_
->+ PMQon: _(boolean)_
->+ PMQint: _(int)_
->+ TGon: _(boolean)_
->+ TGtoken: _(String)_
->+ TGid: _(String)_
->+ CLon: _(boolean)_
->+ CLtoken: _(String)_
->+ CLint: _(int)_
+>+ PMQhost: _(String)_ MQTT host name
+>+ PMQport: _(int)_ MQTT port
+>+ PMQuser: _(String)_ MQTT user name
+>+ PMQpass: _(String)_ MQTT password
+>+ PMQqos: _(int)_ MQTT QoS
+>+ PMQon: _(boolean)_ MQTT enable/disable
+>+ PMQint: _(int)_ MQTT send interval
+>+ CLon: _(boolean)_ Cloud enable/disable
+>+ CLtoken: _(String)_ Cloud token
+>+ CLint: _(int)_ Cloud send interval
 >
 >**notification**: _(JSON array with Strings)_ possible notification services <a name="notification"></a>
 >
