@@ -156,7 +156,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ CLint: _(int)_ Cloud send interval
 >+ CLurl: _(String)_ Cloud url
 >
->**notification**: _(JSON object)_ possible notification services <a name="notification"></a>
+>**notes**: _(JSON object)_ possible notification services <a name="notification"></a>
 >+ ext: _(JSON object)_ external notification service
 >>+ on: _(int)_ notification status (0 = off, 1 = on, 2 = test message [temporary state])
 >>+ token: _(String)_ notification service token
