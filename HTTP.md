@@ -17,9 +17,8 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 * [/setpid](#setpid)
 * [/setIoT](#setIoT)
 * [/setnetwork](#setnetwork)
-* [/setDC](#setDC)
-* [/setadmin](#setadmin)
 * [/setapi](#setapi)
+* [/setadmin](#setadmin)
 
 
 **Command requests:**
@@ -32,7 +31,6 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 * /checkupdate
 * /updatestatus
 * /update
-* [/url.json](#urljson)
 
 ***
 
