@@ -234,53 +234,53 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### POST  /setchannels  <a name="setchannels"></a>
+### POST|PUT|(PATCH)  /setchannels  <a name="setchannels"></a>
 
 >Description: Sets channel parameters.
 >
 >Request Authentication: yes 
 >
->Arguments (in the POST request body): JSON nested channel object (see [**/data**](#data))
+>Arguments (in the POST|PUT|(PATCH) request body): JSON nested channel object (see [**/data**](#data))
 >
 >**Used keys in JSON channel object:**
->+ number: _(int: [1, 8])_ channel id
+>+ number: _(int: [1, 24])_ channel id (is used for identification data source, must always be sent)
 >+ name: _(String: max. 10 character, UTF8)_ name of channel
->+ typ: _(int:[[JSON sensors array](#probe)])_ probe typ id 
+>+ typ: _(int:[[JSON sensors array](#probe)])_ probe typ id (only if "fixed" = false)
 >+ min: _(float: [-30.0, 999.9])_ minimum temperature alarm 
 >+ max: _(float: [-30.0, 999.9])_ maximum temperature alarm
->+ alarm: _(boolean)_ channel alarm disabled/enabled
+>+ alarm: _(int)_ channel alarm configuration (0 = off, 1 = push, 2 = buzzer, 3 = push + buzzer)
 >+ color: _(String: woher?)_ channel color in hexadecimal
 >
 >Return value: _(text/plain)_ true/false
 >
->Remarks: Send only one nested JSON object from the JSON channel array. Send the whole nested JSON object with all keys or selected keys.
+>Remarks: Send only one nested JSON object from the JSON channel array. Send the whole nested JSON object with all keys (PUT) or selected keys (PATCH). But, "number" must always be sent with valide value to identify the data source.
 >
 >Example: 
 
-`{"number":1,"name":"Kanal 1","typ":0,"temp":24.50,"min":10.00,"max":35.00,"alarm":false,"color":"#0C4C88"}`
+`{"number":1,"name":"Kanal 1","typ":0,"temp":24.50,"min":10.00,"max":35.00,"alarm":1,"color":"#0C4C88"}`
 
 [up](#HTTP)
 ***
 
-### POST  /setpitmaster  <a name="setpitmaster"></a>
+### POST|PUT  /setpitmaster  <a name="setpitmaster"></a>
 
 >Description: Sets pitmaster parameters.
 >
 >Request Authentication: yes 
 >
->Arguments (in the POST request body): JSON pitmaster array with nested pitmaster objects (see [**/data**](#data))
+>Arguments (in the POST|PUT request body): JSON pitmaster array with nested pitmaster objects (see [**/data**](#data))
 >
 >**Used keys in JSON pitmaster object:**
 >+ id: _(int: [0, 1])_ pitmaster id
->+ channel: _(int: [1, 8])_ channel number, only used for "auto" and "autotune"
+>+ channel: _(int: [1, 10])_ channel number, only used for typ "auto"
 >+ pid: _(int: [[JSON pid array](#pid)])_ pid profile id  
 >+ value: _(int: [0, 100])_ pitmaster value in %, only used for "manual"
->+ set: _(float: [0.0, 999.9])_ set temperature, only used for "auto" and "autotune"
->+ typ: _(String: ["off", "manual", "auto", "autotune"])_ pitmaster state
+>+ set: _(float: [0.0, 999.9])_ set temperature, only used for "auto"
+>+ typ: _(String: ["off", "manual", "auto"])_ pitmaster state
 >
 >Return value: _(text/plain)_ true/false
 >
->Remarks: Send only a complete nested JSON pitmaster object (or more objects) in the JSON array, otherwise it fails. 
+>Remarks: Send only a complete nested JSON pitmaster object (or more objects) **in the JSON array**, otherwise it fails. 
 >
 >Example: 
 
@@ -289,7 +289,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### POST  /setpid  <a name="setpid"></a>
+### POST|PUT|(PATCH)  /setpid  <a name="setpid"></a>
 
 >Description: Sets pid parameters.
 >
@@ -299,11 +299,11 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >
 >Return value: _(text/plain)_ true/false
 >
->Remarks: Send one or more nested JSON objects in the JSON pid array.
+>Remarks: Send one or more nested [[JSON pid objects](#pid)] **in the JSON pid array**, with whole nested JSON object with all keys (PUT) or selected keys (PATCH). But, "id" must always be sent with valide value to identify the data source.
 >
 >Example: 
 
-`[{"name":"SSR SousVide","id":0,"aktor":0,"Kp":165.00,"Ki":0.59,"Kd":1000.00,"Kp_a":100.00,"Ki_a":0.08,"Kd_a":5.00,"DCmmin":0,"DCmmax":100}]`
+`[{"name":"SSR SousVide","id":0,"aktor":0,"Kp":104.00,"Ki":0.20,"Kd":0.00,"DCmmin":0.00,"DCmmax":100.00,"opl":0,"SPmin":0.00,"SPmax":0.00,"link":0,"tune":0,"jp":100}, "name":"TITAN","id":1,]`
 
 [up](#HTTP)
 ***
