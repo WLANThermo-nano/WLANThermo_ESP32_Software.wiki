@@ -1,0 +1,384 @@
+## HTTP <a name="HTTP"></a>
+
+NOTE: PUT/PATCH methods are only available with v1.0.10
+
+**Get data requests:**
+
+* [/data](#data)
+* [/settings](#settings)
+* [/info](#info)
+* [/networklist](#networklist)
+
+
+**Set data requests:**
+* [/setsystem](#setsystem)
+* [/setchannels](#setchannels)
+* [/setpitmaster](#setpitmaster)
+* [/setpid](#setpid)
+* [/setIoT](#setIoT)
+* [/setnetwork](#setnetwork)
+* [/setDC](#setDC)
+* [/setadmin](#setadmin)
+* [/setapi](#setapi)
+
+
+**Command requests:**
+* [/configreset](#configreset)
+* /restart
+* /stopwifi
+* /clearwifi
+* /networkscan
+* /newtoken
+* /checkupdate
+* /updatestatus
+* /update
+* [/url.json](#urljson)
+
+***
+
+### GET  /data <a name="data"></a>
+
+>Description: Returns dynamic data.
+>
+>Return value: JSON object with nested objects/array **system**, **channel** and **pitmaster**.
+>
+>**system**: _(JSON object)_
+>+ time: _(long)_ current unix timestamp
+>+ unit: _(char)_ temperature unit ("C" = Celsius or "F" = Fahrenheit)
+>+ soc: _(int)_ state of charge in % **(only for models with built-in battery)**
+>+ charge: _(boolean)_ battery charging off/on **(only for models with built-in battery)**
+>+ rssi: _(int)_ wifi strength in dBm
+>+ online: _(int)_ cloud status (0 = not connected, 1 = standby, 2 = connected)
+
+>
+>**channel**: _(JSON array with nested JSON channel objects for each channel)_ <a name="channel"></a>
+>+ number: _(int)_ channel id
+>+ name: _(String)_ name of channel
+>+ typ: _(int)_ probe typ id, matching order in /settings [JSON sensor array](#sensor) 
+>+ temp: _(float)_ current temperature
+>+ min: _(float)_ minimum temperature alarm 
+>+ max: _(float)_ maximum temperature alarm
+>+ alarm: _(boolean)_ channel alarm disabled/enabled
+>+ color: _(String)_ channel color in hexadecimal
+>+ fixed: _(boolean)_ fixed probe type (if true "typ" cannot be changed)
+>+ connected: _(boolean)_ wireless probe connection status (true = wireless probe is connected)
+>
+>**pitmaster**: _(JSON object)_ <a name="pitmaster"></a>
+>+ type: (JSON String array)_ available pitmaster "typ"
+>***pm***: _(JSON array with nested JSON pitmaster objects)_ <a name="pm"></a>
+>+ id: _(int)_ pitmaster id
+>+ channel: _(int)_ channel number, matching possible channels in /data [JSON channel array](#channel)
+>+ pid: _(int)_ pid profile id, matching profile in /settings [JSON pid array](#pid) 
+>+ value: _(int)_ pitmaster value in %
+>+ set: _(float)_ set temperature
+>+ typ: _(String)_ pitmaster state can be "off" / "manual" / "auto" / "autotune"
+>
+>Example: 
+
+`{"system":{"time":"1508849803","soc":43,"charge":false,"rssi":-62,"unit":"C"},
+"channel":[{"number":1,"name":"Kanal 1","typ":8,"temp":19.90,"min":10.00,"max":25.00,"alarm":false,"color":"#0C4C88"},{"number":2,"name":"Kanal 2","typ":0,"temp":999.00,"min":10.00,"max":35.00,"alarm":false,"color":"#22B14C"}],
+"pitmaster":[{"id":0,"channel":1,"pid":0,"value":0,"set":20.80,"typ":"off"}]}`
+
+[up](#HTTP)
+***
+
+### GET  /settings  <a name="settings"></a>
+
+>Description: Returns static data.
+>
+>Return value: JSON object with nested objects/arrays **system**, **sensors**, **pid**, **aktor**, **iot**, **hardware** and **notification**.
+>
+>**system**:
+>+ time: _(long)_ current unix timestamp
+>+ ap: _(String)_ AP name
+>+ host: _(String)_ host name
+>+ language: _(String)_ system language
+>+ unit: _(char)_ temperature unit "C" = Celsius or "F" = Fahrenheit
+>+ hwalarm: _(boolean)_ hardware alarm disabled/enabled
+>+ fastmode: _(boolean)_ hide OFF-channels on OLED disabled/enabled
+>+ version: _(String)_ current firmware version
+>+ getupdate: _(String)_ firmware update version, "false" if no update available 
+>+ autoupd: _(boolean)_ autosearch for updates disabled/enabled
+>+ hwversion: _(String)_ hardware version, matching Strings in /settings [JSON hardware array](#hardware)
+>
+>**sensors**: _(JSON array with Strings)_ possible temperature probes <a name="sensor"></a>
+>
+>**pid**: _(JSON array with nested JSON pid objects for each profil)_ <a name="pid"></a>
+>+ name: _(String)_ profil name
+>+ id: _(int)_ profil id
+>+ aktor: _(int)_ pitmaster actor, matching Strings in /settings [JSON aktor array](#aktor)
+>+ Kp: _(float)_ proportional factor
+>+ Ki: _(float)_ integral factor
+>+ Kd: _(float)_ differential factor
+>+ Kp_a: _(float)_
+>+ Ki_a: _(float)_
+>+ Kd_a: _(float)_
+>+ DCmmin: _(int)_
+>+ DCmmax: _(int)_
+>
+>**aktor**: _(JSON array with Strings)_ <a name="aktor"></a>
+>
+>**iot**: _(JSON object)_
+>+ TSwrite: _(String)_
+>+ TShttp: _(String)_
+>+ TSuser: _(String)_
+>+ TSchID: _(String)_
+>+ TSshow8:  _(boolean)_
+>+ TSint: _(int)_
+>+ TSon: _(boolean):
+>+ PMQhost: _(String)_
+>+ PMQport: 
+>+ PMQuser: _(String)_
+>+ PMQpass: _(String)_
+>+ PMQqos: _(int)_
+>+ PMQon: _(boolean)_
+>+ PMQint: _(int)_
+>+ TGon: _(boolean)_
+>+ TGtoken: _(String)_
+>+ TGid: _(String)_
+>+ CLon: _(boolean)_
+>+ CLtoken: _(String)_
+>+ CLint: _(int)_
+>
+>**hardware**: _(JSON array with Strings)_ possible hardware versions <a name="hardware"></a>
+>
+>**notification**: _(JSON array with Strings)_ possible notification services <a name="notification"></a>
+>
+>Example:
+
+`{"system":{"time":"1509047635","ap":"NANO-AP","host":"NANO-84ce37","language":"de","unit":"C","hwalarm":false,"fastmode":false,"version":"v0.8.8","getupdate":"v0.8.9","autoupd":true,"hwversion":"V1"},"sensors":["Maverick","Fantast-Neu","Fantast","iGrill2","ET-73","Perfektion","5K3A1B","MOUSER47K","100K6A1B","Weber_6743","Santos"],"pid":[{"name":"SSR SousVide","id":0,"aktor":0,"Kp":165.00,"Ki":0.59,"Kd":1000.00,"Kp_a":100.00,"Ki_a":0.08,"Kd_a":5.00,"DCmmin":0,"DCmmax":100},{"name":"TITAN 50x50","id":1,"aktor":1,"Kp":3.80,"Ki":0.01,"Kd":128.00,"Kp_a":6.20,"Ki_a":0.00,"Kd_a":5.00,"DCmmin":25,"DCmmax":100},{"name":"Kamado 50x50","id":2,"aktor":1,"Kp":7.00,"Ki":0.02,"Kd":630.00,"Kp_a":6.20,"Ki_a":0.00,"Kd_a":5.00,"DCmmin":25,"DCmmax":100}],"aktor":["SSR","FAN","SERVO"],"iot":{"TSwrite":"","TShttp":"","TSuser":"","TSchID":"","TSshow8":false,"TSint":30,"TSon":false,"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"TGon":1,"TGtoken":"","TGid":"","CLon":true,"CLtoken":"84ce370d7a2118d8","CLint":30},"hardware":["V1"],"notification":["telegram","pushover"]}`
+
+[up](#HTTP)
+***
+
+### GET  /info  <a name="info"></a>
+
+[up](#HTTP)
+***
+
+### GET  /networklist  <a name="networklist"></a>
+
+[up](#HTTP)
+***
+
+### POST  /setsystem  <a name="setsystem"></a>
+
+>Description: Sets system parameters.
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON system object (see [**/settings**](#settings))
+>
+>**Used keys in JSON system object:**
+>+ ap: _(String: max. 13 character, UTF8)_ AP name
+>+ host: _(String: max. 13 character, UTF8)_ host name
+>+ language: _(String: ["DE"])_ system language
+>+ unit: _(char: ["C", "F"])_ temperature unit
+>+ hwalarm: _(boolean)_ hardware alarm disabled/enabled
+>+ fastmode: _(boolean)_ hide OFF-channels on OLED disabled/enabled
+>+ autoupd: _(boolean)_ autosearch for updates disabled/enabled
+>+ hwversion: _(String: [JSON hardware array](#hardware))_ hardware version 
+>
+>Return value: _(text/plain)_ true/false 
+>
+>Remarks: Send the whole JSON system object with all keys or selected keys.
+>
+>Example:
+
+`{"ap":"NANO-AP","host":"NANO-82e0b3","language":"de","unit":"C","hwalarm":false,"fastmode":false,"autoupd":true,"hwversion":"V1"}`
+
+[up](#HTTP)
+***
+
+### POST  /setchannels  <a name="setchannels"></a>
+
+>Description: Sets channel parameters.
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON nested channel object (see [**/data**](#data))
+>
+>**Used keys in JSON channel object:**
+>+ number: _(int: [1, 8])_ channel id
+>+ name: _(String: max. 10 character, UTF8)_ name of channel
+>+ typ: _(int:[[JSON sensors array](#probe)])_ probe typ id 
+>+ min: _(float: [-30.0, 999.9])_ minimum temperature alarm 
+>+ max: _(float: [-30.0, 999.9])_ maximum temperature alarm
+>+ alarm: _(boolean)_ channel alarm disabled/enabled
+>+ color: _(String: woher?)_ channel color in hexadecimal
+>
+>Return value: _(text/plain)_ true/false
+>
+>Remarks: Send only one nested JSON object from the JSON channel array. Send the whole nested JSON object with all keys or selected keys.
+>
+>Example: 
+
+`{"number":1,"name":"Kanal 1","typ":0,"temp":24.50,"min":10.00,"max":35.00,"alarm":false,"color":"#0C4C88"}`
+
+[up](#HTTP)
+***
+
+### POST  /setpitmaster  <a name="setpitmaster"></a>
+
+>Description: Sets pitmaster parameters.
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON pitmaster array with nested pitmaster objects (see [**/data**](#data))
+>
+>**Used keys in JSON pitmaster object:**
+>+ id: _(int: [0, 1])_ pitmaster id
+>+ channel: _(int: [1, 8])_ channel number, only used for "auto" and "autotune"
+>+ pid: _(int: [[JSON pid array](#pid)])_ pid profile id  
+>+ value: _(int: [0, 100])_ pitmaster value in %, only used for "manual"
+>+ set: _(float: [0.0, 999.9])_ set temperature, only used for "auto" and "autotune"
+>+ typ: _(String: ["off", "manual", "auto", "autotune"])_ pitmaster state
+>
+>Return value: _(text/plain)_ true/false
+>
+>Remarks: Send only a complete nested JSON pitmaster object (or more objects) in the JSON array, otherwise it fails. 
+>
+>Example: 
+
+`[{"id":0,"channel":1,"pid":0,"value":0,"set":50.00,"typ":"off"}]`
+
+[up](#HTTP)
+***
+
+### POST  /setpid  <a name="setpid"></a>
+
+>Description: Sets pid parameters.
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON pid array with nested objects (see **/settings**)
+>
+>Return value: _(text/plain)_ true/false
+>
+>Remarks: Send one or more nested JSON objects in the JSON pid array.
+>
+>Example: 
+
+`[{"name":"SSR SousVide","id":0,"aktor":0,"Kp":165.00,"Ki":0.59,"Kd":1000.00,"Kp_a":100.00,"Ki_a":0.08,"Kd_a":5.00,"DCmmin":0,"DCmmax":100}]`
+
+[up](#HTTP)
+***
+
+### POST  /setIoT  <a name="setIoT"></a>
+
+>Description: Sets IoT parameters.
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON IoT object (see **/settings**)
+>
+>Return value: _(text/plain)_ true/false
+>
+>Remarks: Send the complete IoT object with all keys or selected keys.
+>
+>Example: 
+
+`{"TSwrite":"","TShttp":"","TSuser":"","TSchID":"","TSshow8":false,"TSint":30,"TSon":false,"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"TGon":1,"TGtoken":"","TGid":"","CLon":false,"CLtoken":"84ce370d7a2118d8","CLint":30}`
+
+[up](#HTTP)
+***
+
+### POST  /setnetwork  <a name="setnetwork"></a>
+
+>Description: Starts WiFi connection test with sent network parameters (ssid, password).
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON object with keys ssid and password (see Example)
+>
+>Return value: _(text/plain)_ true/false
+>
+>Remarks: Sent ssid and password are only saved if Wifi connection could be established. Limit ssid to 32 characters and password to 63 characters. Possible password characters: &%_~!@#$^*()-+|={}[]:;<>?,./`Aa1234567890. Don’t use '\". 
+>
+>Example: 
+
+`{"ssid":"xxx","password":"xxx"}`
+
+[up](#HTTP)
+***
+
+### GET /setDC  <a name="setDC"></a>
+
+>Description: Starts DC limits test with sent min or max value.
+>
+>Request Authentication: yes 
+>
+>Arguments (added to url): 
+>* _(int)_ aktor, describes the used aktor as id from the JSON aktor object (see **/settings**)
+>* _(boolean)_ dc, describes whether min (false) or max (true) limit is to be tested
+>* _(int)_ val, describes the value to be tested from 0 to 100
+>
+>Return value: _(text/plain)_ true/false
+>
+>Example: 
+
+`/setDC?aktor=1&dc=0&val=100`
+
+[up](#HTTP)
+***
+
+### POST  /setadmin  <a name="setadmin"></a>
+
+>Description: Change password for admin profil.
+>
+>Request Authentication: yes 
+>
+>Arguments (form-data): (char) wwwpassword, describes the new password
+>
+>Return value: _(text/plain)_ true/false 
+>
+>Remarks: For Request Authentication use old password.
+>
+>Example: 
+
+[up](#HTTP)
+***
+
+### POST  /setapi  <a name="setapi"></a>
+
+>Description: Change API settings (Server-URLs, Update informations, Connection states).
+>
+>Request Authentication: yes 
+>
+>Arguments (in the POST request body): JSON API object
+>
+>Return value: _(text/plain)_ true/false 
+>
+>Remarks:
+>
+>Example: 
+
+`{"url":{{"api":{"host":"xxx","page":"/"},{"cloud":{"host":"xxx","page":"/"},...},"update":{"available":true,...},... }`
+
+[up](#HTTP)
+***
+
+### POST  /configreset  <a name="configreset"></a>
+
+>Description: Resets configuration to default.
+>
+>Request Authentication: no 
+>
+>Arguments: no
+>
+>Return value: true/false 
+
+[up](#HTTP)
+***
+
+### POST  /url.json <a name="urljson"></a>
+
+>Description: Shows API Server URLs.
+>
+>Request Authentication: no 
+>
+>Arguments: no
+>
+>Return value: API Server URLs JSON Object. 
+
+[up](#HTTP)
