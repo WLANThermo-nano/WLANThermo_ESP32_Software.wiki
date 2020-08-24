@@ -64,21 +64,20 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ connected: _(boolean)_ wireless probe connection status (true = wireless probe is connected)
 >
 >**pitmaster**: _(JSON object)_ <a name="pitmaster"></a>
->+ type: (JSON String array)_ available pitmaster "typ"
+>+ type: (JSON String array)_ available pitmaster states ("off" / "manual" / "auto") <a name="pitmastertyp"></a>
 >+ pm: _(JSON array with nested JSON pitmaster objects)_ <a name="pm"></a>
-> 
->+ id: _(int)_ pitmaster id
->+ channel: _(int)_ channel number, matching possible channels in /data [JSON channel array](#channel)
->+ pid: _(int)_ pid profile id, matching profile in /settings [JSON pid array](#pid) 
->+ value: _(int)_ pitmaster value in %
->+ set: _(float)_ set temperature
->+ typ: _(String)_ pitmaster state can be "off" / "manual" / "auto" / "autotune"
+>>+ id: _(int)_ pitmaster id
+>>+ channel: _(int)_ channel number, matching possible channels in /data [JSON channel array](#channel)
+>>+ pid: _(int)_ pid profile id, matching profile in /settings [JSON pid array](#pid) 
+>>+ value: _(int)_ pitmaster value in % (only writeable in pitmaster state "manual")
+>>+ set: _(float)_ set temperature (only writeable in pitmaster state = "auto")
+>>+ typ: _(String)_ pitmaster state, matching possible [states](#pitmastertyp)
+>
+>Remarks: only wired probes are allowed for pitmaster channels.
 >
 >Example: 
 
-`{"system":{"time":"1508849803","soc":43,"charge":false,"rssi":-62,"unit":"C"},
-"channel":[{"number":1,"name":"Kanal 1","typ":8,"temp":19.90,"min":10.00,"max":25.00,"alarm":false,"color":"#0C4C88"},{"number":2,"name":"Kanal 2","typ":0,"temp":999.00,"min":10.00,"max":35.00,"alarm":false,"color":"#22B14C"}],
-"pitmaster":[{"id":0,"channel":1,"pid":0,"value":0,"set":20.80,"typ":"off"}]}`
+`{"system":{"time":"1598259582","unit":"C","rssi":-39,"online":2},"channel":[{"number":1,"name":"Kanal 1","typ":0,"temp":999.00,"min":10.00,"max":25.00,"alarm":2,"color":"#0C4C88","fixed":false,"connected":false},{"number":9,"name":"TypK 1","typ":15,"temp":999.00,"min":10.00,"max":35.00,"alarm":0,"color":"#00FF00","fixed":true,"connected":false},{"number":13,"name":"Meater1KT","typ":16,"temp":24.90,"min":10.00,"max":35.00,"alarm":0,"color":"#A349A4","fixed":true,"connected":true},"pitmaster":{"type":["off","manual","auto"],"pm":[{"id":0,"channel":1,"pid":1,"value":0,"set":50.00,"typ":"off","set_color":"#ff0000","value_color":"#000000"},{"id":1,"channel":2,"pid":1,"value":0,"set":50.00,"typ":"off","set_color":"#FE2EF7","value_color":"#848484"}]}}`
 
 [up](#HTTP)
 ***
