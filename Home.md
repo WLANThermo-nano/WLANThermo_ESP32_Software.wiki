@@ -6,5 +6,9 @@ Wilkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um di
 1. [Vorwort](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Vorwort)
 1. [QuickStart](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/QuickStart)
 
+1. [API](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/API)
+    * [HTTP](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/HTTP)
+    * [MQTT](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/MQTT)
+
 
 Weitere Inhalte folgen demnächst. Bis dahin sind die [Funktionsbeschreibungen](https://github.com/WLANThermo-nano/WLANThermo_nano_Software/wiki/Funktionen) aus unserem Nano-Wiki ein sehr guter Anhaltspunkt.
