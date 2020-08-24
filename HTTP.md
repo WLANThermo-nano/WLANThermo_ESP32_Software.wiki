@@ -307,7 +307,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ DCmmax: _(int: [0, 100])_ duty cycle max total value (only available for aktor = "SSR"/"FAN"/"DAMPER")
 >+ opl: _(boolean)_ open lid detection enable/disable
 >+ SPmin: _(int: [0, 100])_ servo pulse min total value (only available for aktor = "SERVO"/"DAMPER")
->+ SPmax: _(int: [0: 100])_ servo pulse max total value (only available for aktor = "SERVO"/"DAMPER")
+>+ SPmax: _(int: [0, 100])_ servo pulse max total value (only available for aktor = "SERVO"/"DAMPER")
 >+ link: _(int: [0, 1])_ link process between actuators (only available for aktor = "DAMPER")
 >+ tune: _(boolean)_ autotune process enable/disable **(currently not in use)**
 >+ jp: _(int: [0, 100])_ jump power value
