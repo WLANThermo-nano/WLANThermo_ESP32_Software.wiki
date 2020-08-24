@@ -54,17 +54,17 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >**channel**: _(JSON array with nested JSON channel objects for each channel)_ <a name="channel"></a>
 >+ number: _(int)_ channel id
 >+ name: _(String)_ name of channel
->+ typ: _(int)_ probe typ id, matching order in /settings [JSON sensor array](#sensor) 
+>+ typ: _(int)_ probe type id, matching order in /settings [JSON sensor array](#sensor) 
 >+ temp: _(float)_ current temperature
 >+ min: _(float)_ minimum temperature alarm 
 >+ max: _(float)_ maximum temperature alarm
->+ alarm: _(boolean)_ channel alarm disabled/enabled
+>+ alarm: _(int)_ channel alarm configuration (0 = off, 1 = push, 2 = buzzer, 3 = push + buzzer)
 >+ color: _(String)_ channel color in hexadecimal
->+ fixed: _(boolean)_ fixed probe type (if true "typ" cannot be changed)
+>+ fixed: _(boolean)_ fixed probe type (if true probe type cannot be changed)
 >+ connected: _(boolean)_ wireless probe connection status (true = wireless probe is connected)
 >
 >**pitmaster**: _(JSON object)_ <a name="pitmaster"></a>
->+ type: (JSON String array)_ available pitmaster states ("off" / "manual" / "auto") <a name="pitmastertyp"></a>
+>+ type: _(JSON array with Strings)_ available pitmaster states ("off" / "manual" / "auto") <a name="pitmastertyp"></a>
 >+ pm: _(JSON array with nested JSON pitmaster objects)_ <a name="pm"></a>
 >>+ id: _(int)_ pitmaster id
 >>+ channel: _(int)_ channel number, matching possible channels in /data [JSON channel array](#channel)
@@ -86,22 +86,36 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 
 >Description: Returns static data.
 >
->Return value: JSON object with nested objects/arrays **system**, **sensors**, **pid**, **aktor**, **iot**, **hardware** and **notification**.
+>Return value: JSON object with nested objects/arrays **device**, **system**, **sensors**, **pid**, **aktor**, **display**, **features**, **iot**, **hardware** and **notes**.
+>
+>**device**:
+>+ device: _(String)_ device description ("nano", "mini", "link")
+>+ serial: _(String)_ serial number (unique for a one device)
+>+ cpu: _(String)_ cpu description
+>+ flash_size: _(long)_ flash size
+>+ hw_version: _(String)_ hardware version of device, matching Strings in /settings [JSON hardware array](#hardware)
+>+ sw_version: _(String)_ software version of device
+>+ api_version: _(String)_ api version
+>+ language: _(String)_ system language
 >
 >**system**:
 >+ time: _(long)_ current unix timestamp
+>+ unit: _(char)_ temperature unit "C" = Celsius or "F" = Fahrenheit
 >+ ap: _(String)_ AP name
 >+ host: _(String)_ host name
 >+ language: _(String)_ system language
->+ unit: _(char)_ temperature unit "C" = Celsius or "F" = Fahrenheit
->+ hwalarm: _(boolean)_ hardware alarm disabled/enabled
->+ fastmode: _(boolean)_ hide OFF-channels on OLED disabled/enabled
 >+ version: _(String)_ current firmware version
 >+ getupdate: _(String)_ firmware update version, "false" if no update available 
 >+ autoupd: _(boolean)_ autosearch for updates disabled/enabled
->+ hwversion: _(String)_ hardware version, matching Strings in /settings [JSON hardware array](#hardware)
+>+ prerelease: _(boolean)_ autosearch incl. prerelease updates disabled/enabled
+>+ hwversion: _(String)_ hardware version of device, matching Strings in /settings [JSON hardware array](#hardware)
 >
->**sensors**: _(JSON array with Strings)_ possible temperature probes <a name="sensor"></a>
+>**hardware**: _(JSON array with Strings)_ possible hardware versions <a name="hardware"></a>
+>
+>**sensors**: _(JSON array with nested JSON sensor objects)_ possible temperature probes <a name="sensor"></a>
+>+ type: _(int)_ sensor id
+>+ name: _(String)_ sensor name
+>+ fixed: _(boolean)_ fixed sensor type (if true, this sensor type cannot be selected, is assigned by the system)
 >
 >**pid**: _(JSON array with nested JSON pid objects for each profil)_ <a name="pid"></a>
 >+ name: _(String)_ profil name
@@ -139,8 +153,6 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ CLon: _(boolean)_
 >+ CLtoken: _(String)_
 >+ CLint: _(int)_
->
->**hardware**: _(JSON array with Strings)_ possible hardware versions <a name="hardware"></a>
 >
 >**notification**: _(JSON array with Strings)_ possible notification services <a name="notification"></a>
 >
