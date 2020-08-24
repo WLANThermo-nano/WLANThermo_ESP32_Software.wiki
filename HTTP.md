@@ -157,50 +157,79 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >+ CLtoken: _(String)_ Cloud token
 >+ CLint: _(int)_ Cloud send interval
 >
->**notification**: _(JSON array with Strings)_ possible notification services <a name="notification"></a>
+>**notification**: _(JSON object)_ possible notification services <a name="notification"></a>
+>+ ext: _(JSON object)_ external notification service
+>>+ on: _(int)_ notification status (0 = off, 1 = on, 2 = test message [temporary state])
+>>+ token: _(String)_ notification service token
+>>+ token: _(String)_ notification service id
+>>+ repeat: _(int)_ notification send replay [1-10]
+>>+ service: _(int)_ notification service matching order in [services](#services) 
+>>+ services: _(JSON array)_ possible external notification services <a name="services"></a>
 >
 >Example:
 
-`{"system":{"time":"1509047635","ap":"NANO-AP","host":"NANO-84ce37","language":"de","unit":"C","hwalarm":false,"fastmode":false,"version":"v0.8.8","getupdate":"v0.8.9","autoupd":true,"hwversion":"V1"},"sensors":["Maverick","Fantast-Neu","Fantast","iGrill2","ET-73","Perfektion","5K3A1B","MOUSER47K","100K6A1B","Weber_6743","Santos"],"pid":[{"name":"SSR SousVide","id":0,"aktor":0,"Kp":165.00,"Ki":0.59,"Kd":1000.00,"Kp_a":100.00,"Ki_a":0.08,"Kd_a":5.00,"DCmmin":0,"DCmmax":100},{"name":"TITAN 50x50","id":1,"aktor":1,"Kp":3.80,"Ki":0.01,"Kd":128.00,"Kp_a":6.20,"Ki_a":0.00,"Kd_a":5.00,"DCmmin":25,"DCmmax":100},{"name":"Kamado 50x50","id":2,"aktor":1,"Kp":7.00,"Ki":0.02,"Kd":630.00,"Kp_a":6.20,"Ki_a":0.00,"Kd_a":5.00,"DCmmin":25,"DCmmax":100}],"aktor":["SSR","FAN","SERVO"],"iot":{"TSwrite":"","TShttp":"","TSuser":"","TSchID":"","TSshow8":false,"TSint":30,"TSon":false,"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"TGon":1,"TGtoken":"","TGid":"","CLon":true,"CLtoken":"84ce370d7a2118d8","CLint":30},"hardware":["V1"],"notification":["telegram","pushover"]}`
+`{"device":{"device":"mini","serial":"2462abc2fed8","cpu":"esp32","flash_size":16777216,"hw_version":"v2","sw_version":"v1.0.9","api_version":"1","language":"de"},"system":{"time":"1598262454","unit":"C","ap":"MINI-AP","host":"MINI-2462abc2fed8","language":"de","version":"v1.0.9","getupdate":"false","autoupd":true,"prerelease":true,"hwversion":"V2"},"hardware":["V2"],"api":{"version":"1"},"sensors":[{"type":0,"name":"1000K/Maverick","fixed":false},{"type":1,"name":"Fantast-Neu","fixed":false},{"type":2,"name":"Fantast","fixed":false},{"type":3,"name":"100K/iGrill2","fixed":false},{"type":4,"name":"ET-73","fixed":false},{"type":5,"name":"Perfektion","fixed":false},{"type":6,"name":"50K","fixed":false},{"type":7,"name":"Inkbird","fixed":false},{"type":8,"name":"100K6A1B","fixed":false},{"type":9,"name":"Weber_6743","fixed":false},{"type":10,"name":"Santos","fixed":false},{"type":11,"name":"5K3A1B","fixed":false},{"type":12,"name":"PT100","fixed":false},{"type":13,"name":"PT1000","fixed":false},{"type":14,"name":"ThermoWorks","fixed":false},{"type":15,"name":"Typ K","fixed":true},{"type":16,"name":"Bluetooth","fixed":true},{"type":17,"name":"Maverick","fixed":true}],"features":{"bluetooth":true,"pitmaster":true},"pid":[{"name":"Servo MG995","id":0,"aktor":2,"Kp":104.00,"Ki":0.20,"Kd":0.00,"DCmmin":25.00,"DCmmax":75.00,"opl":0,"SPmin":20.00,"SPmax":80.00,"link":0,"tune":0,"jp":100},{"name":"TITAN 50x50","id":1,"aktor":1,"Kp":3.80,"Ki":0.01,"Kd":128.00,"DCmmin":25.00,"DCmmax":100.00,"opl":0,"SPmin":0.00,"SPmax":0.00,"link":0,"tune":0,"jp":70},{"name":"Kamado 50x50","id":2,"aktor":1,"Kp":7.00,"Ki":0.02,"Kd":630.00,"DCmmin":25.00,"DCmmax":100.00,"opl":0,"SPmin":0.00,"SPmax":0.00,"link":0,"tune":0,"jp":70},{"name":"Damper","id":3,"aktor":3,"Kp":3.80,"Ki":0.01,"Kd":128.00,"DCmmin":25.00,"DCmmax":100.00,"opl":0,"SPmin":25.00,"SPmax":75.00,"link":0,"tune":0,"jp":70}],"aktor":["SSR","FAN","SERVO","DAMPER"],"display":{"updname":"NX3224K028-0","orientation":0},"iot":{"PMQhost":"192.168.2.1","PMQport":1883,"PMQuser":"","PMQpass":"","PMQqos":0,"PMQon":false,"PMQint":30,"CLon":true,"CLtoken":"2462abc2fed85f2f0d4f63","CLint":3,"CLurl":"dev-cloud.wlanthermo.de/index.html"},"notes":{"fcm":[],"ext":{"on":0,"token":"","id":"","repeat":1,"service":0,"services":["telegram","pushover"]}}}`
 
 [up](#HTTP)
 ***
 
 ### GET  /info  <a name="info"></a>
 
+
 [up](#HTTP)
 ***
 
 ### GET  /networklist  <a name="networklist"></a>
 
+>Description: Returns wifi network scan data.
+>
+>Return value: JSON object with nested array **scan**.
+>
+>+ Connect: _(boolean)_ wifi connection state
+>+ SSID: _(String)_ current connected SSID
+>+ BSSID: _(String)_ current connected MAC
+>+ IP: _(String)_ current IP
+>+ Mask: _(String)_ 
+>+ Gate: _(String)_
+>+ RSSI: _(int)_ 
+>+ Enc: _(boolean)_ 
+>
+>**Scan**: _(JSON array with nested JSON wifi scan objects)_ found wifi networks <a name="networkscan"></a>
+>+ SSID: _(String)_ 
+>+ BSSID: _(String)_ 
+>+ RSSI: _(int)_ 
+>+ Enc: _(boolean)_ 
+>
+>Example:
+`{"Connect":true,"SSID":"WLAN-XXXXX","BSSID":"38:10:D5:D1:BC:8B","IP":"192.168.178.53","Mask":"255.255.255.0","Gate":"192.168.178.1","Scan":[{"SSID":"WLAN-XXXXX","BSSID":"38:10:D5:D1:BC:8B","RSSI":-42,"Enc":true},{"SSID":"EasyBox-767780","BSSID":"D4:60:E3:BD:BA:9C","RSSI":-66,"Enc":true},{"SSID":"FRITZ!Box 7590 LD","BSSID":"44:4E:6D:3B:0E:0F","RSSI":-76,"Enc":true}],"RSSI":-42,"Enc":true}`
+
+
 [up](#HTTP)
 ***
 
-### POST  /setsystem  <a name="setsystem"></a>
+### POST|PUT|PATCH  /setsystem  <a name="setsystem"></a>
 
 >Description: Sets system parameters.
 >
 >Request Authentication: yes 
 >
->Arguments (in the POST request body): JSON system object (see [**/settings**](#settings))
+>Arguments (in the POST|PUT|PATCH request body): JSON system object (see [**/settings**](#settings))
 >
 >**Used keys in JSON system object:**
 >+ ap: _(String: max. 13 character, UTF8)_ AP name
 >+ host: _(String: max. 13 character, UTF8)_ host name
->+ language: _(String: ["DE"])_ system language
+>+ language: _(String: ["de","en"])_ system language
 >+ unit: _(char: ["C", "F"])_ temperature unit
->+ hwalarm: _(boolean)_ hardware alarm disabled/enabled
->+ fastmode: _(boolean)_ hide OFF-channels on OLED disabled/enabled
 >+ autoupd: _(boolean)_ autosearch for updates disabled/enabled
->+ hwversion: _(String: [JSON hardware array](#hardware))_ hardware version 
+>+ prerelease: _(boolean)_ autosearch incl. prereleases disabled/enabled
 >
 >Return value: _(text/plain)_ true/false 
 >
->Remarks: Send the whole JSON system object with all keys or selected keys.
+>Remarks: Send the whole JSON system object with all keys (PUT) or selected keys (PATCH).
 >
 >Example:
 
-`{"ap":"NANO-AP","host":"NANO-82e0b3","language":"de","unit":"C","hwalarm":false,"fastmode":false,"autoupd":true,"hwversion":"V1"}`
+`{"ap":"NANO-AP","host":"myWLANThermo","language":"de","unit":"C","autoupd":true,"prerelease":false}`
 
 [up](#HTTP)
 ***
