@@ -66,7 +66,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 >**pitmaster**: _(JSON object)_ <a name="pitmaster"></a>
 >+ type: (JSON String array)_ available pitmaster "typ"
 
->**pm**: _(JSON array with nested JSON pitmaster objects)_ <a name="pm"></a>
+>+ pm: _(JSON array with nested JSON pitmaster objects)_ <a name="pm"></a>
 >+ id: _(int)_ pitmaster id
 >+ channel: _(int)_ channel number, matching possible channels in /data [JSON channel array](#channel)
 >+ pid: _(int)_ pid profile id, matching profile in /settings [JSON pid array](#pid) 
