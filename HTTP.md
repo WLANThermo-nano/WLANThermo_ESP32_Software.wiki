@@ -178,7 +178,7 @@ NOTE: PUT/PATCH methods are only available with v1.0.10
 [up](#HTTP)
 ***
 
-### GET  /networklist  <a name="networklist"></a>
+### POST /networklist  <a name="networklist"></a>
 
 >Description: Returns wifi network scan data.
 >
