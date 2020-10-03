@@ -1,4 +1,9 @@
-Übersicht über die Funktionen deines WLANThermo mit ESP32:
+Übersicht über die Menü-Funktionen deines WLANThermo mit ESP32:
+* [Home](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Home)
+* [WLAN](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/WLAN)
+* [Bluetooth](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Bluetooth-Schnittstelle)
+* [System](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/System-Einstellungen)
+* [Pitmaster](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Pitmaster)
 * [Cloud Service](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/CloudService)
-
-Rest folgt in den nächsten Tagen.
+* [Private MQTT](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Private-MQTT)
+* [Push Notification](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Push-Notification)
