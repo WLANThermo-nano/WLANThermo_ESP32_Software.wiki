@@ -1,0 +1,7 @@
+- Use WLANThermo Device only for its intended purpose.
+- Do not drop WLANThermo Devide on a hard surface.
+- To protect against the risk of electric shock, do not immerse WLANThermo Device in water or other liquids.
+- WLANThermo Device is splashproof, not waterproof.
+- To avoid damage to WLANThermo Device do not attach to a hot surface.
+- When not in use, store WLANThermo Device in a dry place.
+- For a longer battery life, do not store WLANThermo Device completely loaded.
