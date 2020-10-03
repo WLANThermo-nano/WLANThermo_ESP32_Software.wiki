@@ -1,0 +1,6 @@
+1. [Vorwort](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Vorwort)
+1. [QuickStart](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/QuickStart)
+1. [Hardware](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Hardware)
+1. [Funktionen](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Funktionen)
+1. [API](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/API)
+1. [Sicherheitshinweis](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Safety-Information)
