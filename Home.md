@@ -18,6 +18,7 @@ Wilkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um di
 1. [API](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/API)
     * [HTTP](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/HTTP)
     * [MQTT](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/MQTT)
+1. [Recovery-Mode](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Recovery-Mode)
 1. [Sicherheitshinweis](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Safety-Information)
 
 
