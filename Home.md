@@ -5,6 +5,7 @@ Wilkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um di
 
 1. [Vorwort](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Vorwort)
 1. [QuickStart](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/QuickStart)
+1. [Hardware](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Hardware)
 1. [Menü-Funktionen](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Funktionen)
     * [Temperaturmessung](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Temperaturmessung)
     * [WLAN](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/WLAN)
