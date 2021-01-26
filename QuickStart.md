@@ -53,8 +53,6 @@ Beim Erwerb eines Komplettsystems empfehlen sich folgende erste Schritte nach de
 
 ### Quickstart für Mini V1/V2 mit ESP32-Upgrade-Kit<a name="miniv1v2"></a>
 
-Beim Erwerb eines Komplettsystems empfehlen sich folgende erste Schritte nach dem Auspackung:
-
 1. Als erstes muss der bisher verbaute Raspberry Pi Zero durch das neue ESP32-Upgrade-Kit ersetzt werden. Der Umbau ist nicht schwierig, da lediglich geschraubt und gesteckt wird. Halt dich am besten einfach an unsere [Video-Einbauanleitung](https://www.youtube.com/watch?v=6P-zejvTdE8). 
 
 1. Sobald die neue Platine verbaut und die Software installiert ist, kannst du damit loslegen dein WLANThermo einzurichten. Damit alle Funktionen deines WLANThermo genutzt werden können, sollte es mit einem WLAN mit Internetzugriff verbunden werden. Startet dein Thermo ohne bekannte Netzwerkdaten erscheint im Display das Access Point Icon in der Titelleiste. Daran kannst du erkennen, dass derzeit keine Verbindung zu einem Netzwerk besteht und das Thermo stattdessen sein eigenes Netzwerk aufbaut. Für die erste Verbindung deines WLANThermo mit deinem Netzwerk folgst du am besten den Anweisungen im [Video](https://www.youtube.com/watch?v=pGs8VtfWMLw).
