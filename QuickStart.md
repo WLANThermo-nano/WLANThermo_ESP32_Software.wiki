@@ -1,4 +1,11 @@
-Quickstart zum ESP32-Upgrade-Kit für Mini V1 und V2:
+Herzlich Willkommen zur Quickstart-Anleitung zu unseren ESP32-Modellen. Suche dir aus der folgenden Liste dein Gerät heraus und los geht's:
+* [Nano V3](#nanov3)
+* [Mini V3](#miniv3)
+* [Link V1](#linkv1)
+* [Mini V1/V2 (ESP32-Upgrade)](#miniv1v2)
+
+
+### QUICKSTART Nano V3<a name="nanov3"></a>
 
 Beim Erwerb eines Komplettsystems empfehlen sich folgende erste Schritte nach dem Auspackung:
 
