@@ -40,6 +40,8 @@ Messkanäle die nicht in Verwendung sind, werden mit dem Schlüsselwort OFF geke
    * 20.0 = eingestellte Solltemperatur
    * 14% = Pitmasterwert
 
+3. (nicht mehr vorhanden) 
+
 4. Anzeige der Signalstärke das WLAN-Signals.
 
 5. Aktueller Messkanal. Im Symbol wird der aktuelle Messwert als Balken dargestellt und skaliert auf die beiden Temperaturgrenzwerte (siehe Kanal-Einstellungen)
