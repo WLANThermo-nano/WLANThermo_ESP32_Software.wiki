@@ -13,7 +13,7 @@ Der Pitmaster kennt drei Betriebsmodi:
 
 Das Webinterface stellt standardmäßig 4 Profile zur Verfügung (auswählbar über das Dropdown-Menü), welche aber überschrieben und abgeändert werden können. Die hinterlegten Parameter sind Standardwerte, die für eine Vielzahl von Systemen genutzt werden können. Für eine bessere Anpassung des Pitmasters ans eigene System (Grill) müssen einige Einstellungen ggf. angepasst werden.
 
-<img src="https://github.com/WLANThermo-nano/WLANThermo_nano_Manual/blob/master/Pictures/Bilder%20f%C3%BCr%20Web%20GUI/Pitmaster-Profil.png" alt="Pitmaster:Profil" width="300">
+<img src="https://github.com/WLANThermo-nano/WLANThermo_nano_Manual/blob/master/Pictures/Bilder%20f%C3%BCr%20Web%20GUI/Pitmaster-Profil.png" alt="Pitmaster:Profil" width="700">
 <br><br/>
 
 Nano V3: Nach dem Start des Pitmasters, sollte auf dem OLED ein "M" erscheinen, was den Betrieb des Pitmasters im Modus "manual" anzeigt, zusätzlich wird der eingegebene Pitmaster-Wert angezeigt. 
