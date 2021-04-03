@@ -3,13 +3,16 @@ Die Funktionsvielfalt des Pitmasters deines WLANThermo ist abhängig von der Har
 **WICHTIG: Beim allen WLANThermo-Modellen mit intergiertem Akku wird der angeschlossene Aktor nicht über die Batterie des WLANThermo versorgt, es muss für den Betrieb des Pitmasters also eine externe 5V-USB-Quelle mit zum Aktor passendem Ausgangsstrom am WLANThermo angeschlossen sein.**
 
 Der Pitmaster kennt drei Betriebsmodi:
+* [off](#off)
+* [manual](#manual)
+* [auto](#auto)
 
-**off**: sollte klar sein. Alle angeschlossene Aktoren werden abgeschaltet. 
+**off**<a name="off">: sollte klar sein. Alle angeschlossene Aktoren werden abgeschaltet. 
 
 <img src="https://github.com/WLANThermo-nano/WLANThermo_nano_Manual/blob/master/Pictures/Bilder%20f%C3%BCr%20Web%20GUI/Pitmaster-off.png" alt="Pitmaster:off" width="700">
 <br><br/>
 
-**manual**: entspricht einer klassischen Steuerung (open loop system). Bei eingestelltem Profil kann der Pitmasterausgang direkt mit einem Steuersignal (Pitmaster-Wert) zwischen 0 - 100 % angesprochen werden. Die Einstellung wird aktiv nachdem "Speichern" gedrückt wurde. 
+**manual**<a name="manual">: entspricht einer klassischen Steuerung (open loop system). Bei eingestelltem Profil kann der Pitmasterausgang direkt mit einem Steuersignal (Pitmaster-Wert) zwischen 0 - 100 % angesprochen werden. Die Einstellung wird aktiv nachdem "Speichern" gedrückt wurde. 
 
 Das Webinterface stellt standardmäßig 4 Profile zur Verfügung (auswählbar über das Dropdown-Menü), welche aber überschrieben und abgeändert werden können. Die hinterlegten Parameter sind Standardwerte, die für eine Vielzahl von Systemen genutzt werden können. Für eine bessere Anpassung des Pitmasters ans eigene System (Grill) müssen einige Einstellungen ggf. angepasst werden.
 
@@ -40,7 +43,7 @@ Um Änderungen am Profil zu speichern, muss der Button "Speichern" gedrückt wer
 Der Modus "manual" wird über einen Neustart des WLANThermo aufrechterhalten. Der Pitmaster muss also aktiv beendet werden, damit er seine Arbeit einstellt.
 
 
-**auto**: entspricht einer klassischen Regelung (closed loop system): Hier wird kein Steuersignal sondern eine Solltemperatur und ein Kanal vorgegeben; anhand der angegebenen PID-Werte berechnet dein WLANThermo den Pitmaster-Wert selbsständig. 
+**auto**<a name="auto">: entspricht einer klassischen Regelung (closed loop system): Hier wird kein Steuersignal sondern eine Solltemperatur und ein Kanal vorgegeben; anhand der angegebenen PID-Werte berechnet dein WLANThermo den Pitmaster-Wert selbsständig. 
 
 Nano V3: Nach dem Start erscheint im OLED ein P, außerdem werden Solltemperatur und Pitmaster-Wert angezeigt.
 
