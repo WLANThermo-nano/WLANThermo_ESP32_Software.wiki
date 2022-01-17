@@ -1,4 +1,4 @@
-Wilkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um die Bedienung deines WLANThermo mit ESP32 sowie eine detailierte Beschreibung aller Funktionen. Weitere Informationen findest du in unserem Forum unter https://wlanthermo.de/forums/
+Willkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um die Bedienung deines WLANThermo mit ESP32 sowie eine detailierte Beschreibung aller Funktionen. Weitere Informationen findest du in unserem Forum unter https://wlanthermo.de/forums/
 
 **Inhaltsverzeichnis**
 
