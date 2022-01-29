@@ -57,4 +57,4 @@ Beim Erwerb eines Komplettsystems empfehlen sich folgende erste Schritte nach de
 
 1. Glückwünsch der schwierigste Schritt ist bereits geschafft. Beim nächsten Systemstart verbindet sich dein WLANThermo nun automatisch mit dem bekannten Netzwerk, sofern es in Reichweite ist.
 
-1. Einstellungen am WLANThermo Nano können sowohl am Device über das Touch-Display wie auch über das Webinterface durchgeführt werden. Sollte beim Speichern der Änderungen im Webinterface ein Benutzername und ein Passwort verlangt werden, so entspricht dies bei Auslieferung in beiden Fällen dem Wort "admin".
+1. Einstellungen am WLANThermo Mini können sowohl am Device über das Touch-Display wie auch über das Webinterface durchgeführt werden. Sollte beim Speichern der Änderungen im Webinterface ein Benutzername und ein Passwort verlangt werden, so entspricht dies bei Auslieferung in beiden Fällen dem Wort "admin".
