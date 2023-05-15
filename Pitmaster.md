@@ -14,7 +14,7 @@ Der Pitmaster kennt drei Betriebsmodi:
 
 **manual**<a name="manual">: entspricht einer klassischen Steuerung (open loop system). Bei eingestelltem Profil kann der Pitmasterausgang direkt mit einem Steuersignal (Pitmaster-Wert) zwischen 0 - 100 % angesprochen werden. Die Einstellung wird aktiv nachdem "Speichern" gedrückt wurde. 
 
-Das Webinterface stellt standardmäßig 4 Profile zur Verfügung (auswählbar über das Dropdown-Menü), welche aber überschrieben und abgeändert werden können. Die hinterlegten Parameter sind Standardwerte, die für eine Vielzahl von Systemen genutzt werden können. Für eine bessere Anpassung des Pitmasters ans eigene System (Grill) müssen einige Einstellungen ggf. angepasst werden.
+Das Webinterface stellt standardmäßig 4 Profile zur Verfügung (auswählbar über das Dropdown-Menü), welche aber überschrieben und abgeändert werden können. Die hinterlegten Parameter sind Standardwerte, die für eine Vielzahl von Systemen genutzt werden können. Die hier gezeigten Profil-Namen sind beispielhaft und können sich je nach Softwareversion in der Werkseinstellung unterscheiden. Eine Anpassung der PID-Parameter eines Profils ist in der Regel nicht notwendig, kann aber durchgeführt werden, um Feinheiten im Regelverhalten anzupassen. 
 
 <img src="https://github.com/WLANThermo-nano/WLANThermo_nano_Manual/blob/master/Pictures/Bilder%20f%C3%BCr%20Web%20GUI/Pitmaster-Profil.png" alt="Pitmaster:Profil" width="700">
 <br><br/>
