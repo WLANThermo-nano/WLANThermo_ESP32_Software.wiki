@@ -16,7 +16,7 @@ Willkommen zum WLANThermo ESP32 Wiki! Hier findest du alle Information rund um d
     * [Private MQTT](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Private-MQTT)
     * [Push Notification](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Push-Notification)
 1. [API](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/API)
-1. [Bedienung am Gerät](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Bedienung)
+1. [Bedienung direkt am Gerät](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Bedienung)
     * [NanoV3](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/BedienungNano)
     * [MiniV3](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/BedienungMini)
 1. [Recovery-Mode](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/Recovery-Mode)
