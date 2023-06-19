@@ -3,4 +3,4 @@ Die Bedienung deines WLANThermo kann auf zwei verschiedene Weisen geschehen. Ent
 Erläuterungen zur Bedienung direkt am Gerät:
 * [NanoV3](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/BedienungNano)
 * [MiniV3](https://github.com/WLANThermo-nano/WLANThermo_ESP32_Software/wiki/BedienungMini)
-* [LinkV1]
+* [LinkV1] Hier kann lediglich der angezeigte Kanal per Tastendruck gewechselt werden.
